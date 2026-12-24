@@ -87,10 +87,10 @@ main>*{grid-area:1/1}
 button.num::after{content:'';position:absolute;inset:-7px}
 .day a{color:var(--ink);font-weight:700;text-decoration:underline;text-decoration-thickness:1.5px;text-underline-offset:4px;padding:9px 0}
 #where{display:none;width:min(100%,680px);margin:44px auto 0;color:#fff;scroll-margin-top:16px}
-.out~#stage2 #where{display:block}
+.out~#stage2{padding:0 16px 32px}.out~#stage2 #where{display:block}
 #where h2{font-size:30px}#where p{margin:6px 0 14px}
 #map{height:min(60vh,520px);border-radius:12px;background:#D5E8EB;color:#222;font:15px/1.4 'Zen Kaku Gothic New',system-ui,sans-serif;z-index:0;isolation:isolate}
-.chips{display:flex;gap:8px;overflow-x:auto;padding:4px 2px 14px;margin:0 -2px}
+.chips{scrollbar-width:none;display:flex;gap:8px;overflow-x:auto;padding:4px 2px 14px;margin:0 -2px}
 .chips button{flex:none;min-height:44px;padding:0 16px;border-radius:22px;border:2px solid #fff;font-weight:700}
 .chips [aria-pressed=true]{background:#fff;color:var(--ink)}
 .pin{position:relative}.pin i{position:absolute;left:0;top:0;height:2px;background:#333;transform-origin:0 50%}
@@ -98,6 +98,7 @@ button.num::after{content:'';position:absolute;inset:-7px}
 .pin .num{position:absolute;left:-17px;top:-17px;width:34px;height:34px;line-height:29px;border:2.5px solid #fff;box-shadow:0 1px 4px rgba(0,0,0,.45)}
 .pin.dim{opacity:.35}.far .pin{display:none}
 .here{position:absolute;transform:translate(-50%,-50%);width:22px;height:22px;border-radius:50%;background:var(--red);border:3px solid #fff;box-shadow:0 0 0 6px rgba(216,67,47,.35);display:none}.far .here{display:block}
+.city{position:absolute;transform:translate(-50%,-50%);white-space:nowrap;font-size:18px;color:#26305C;background:rgba(255,255,255,.88);padding:3px 9px;border-radius:12px;display:none}.far .wide,.near .mid{display:block}
 .leaflet-popup-content{margin:14px 16px;font-size:16px;line-height:1.35}.leaflet-popup-content .k{font-size:19px;display:block;color:var(--ink)}
 .leaflet-popup-content a.go{display:block;margin-top:10px;padding:11px 14px;border-radius:22px;background:var(--red);color:#fff;text-align:center;text-decoration:none;font-weight:700}
 .leaflet-container a.leaflet-popup-close-button{width:36px;height:36px;font-size:24px;line-height:34px}
@@ -127,7 +128,7 @@ button.num::after{content:'';position:absolute;inset:-7px}
 <p class="tip">Brush the leaves to make them fly</p>
 </section>
 </main>
-<div style="padding:0 16px 32px" id="stage2">
+<div id="stage2">
 <section id="where" aria-labelledby="mt">
 <h2 id="mt">Where you’re going</h2>
 <p>The numbers match your plan. Drag to move around, pinch to zoom, and tap a number.</p>
@@ -273,7 +274,7 @@ let map,pins=[],day=-1,flown=false;
 const soft=calm?'auto':'smooth';
 const link=p=>'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(p.q);
 function spread(){ // nudge overlapping numbers apart, with a line back to the real spot
-  const z=map.getZoom();$('map').classList.toggle('far',z<8.5);
+  const z=map.getZoom();$('map').classList.toggle('far',z<8.5);$('map').classList.toggle('near',z>=8.5&&z<11.5);
   const on=pins.map((_,i)=>day<0||DAYS[day].n.includes(i)),at=pins.map(m=>map.latLngToLayerPoint(m.getLatLng())),o=at.map((p,i)=>({x:p.x+i*.01,y:p.y+(i%3)*.01}));
   for(let k=0;k<160;k++)for(let i=0;i<o.length;i++)for(let j=0;j<i;j++){let dx=o[i].x-o[j].x,dy=o[i].y-o[j].y,d=Math.hypot(dx,dy)||.1;if(d<37){const f=(37-d)/2/d;o[i].x+=dx*f;o[i].y+=dy*f;o[j].x-=dx*f;o[j].y-=dy*f}}
   pins.forEach((m,i)=>{const e=m.getElement();if(!e)return;const p=e.firstChild,dx=o[i].x-at[i].x,dy=o[i].y-at[i].y,d=Math.hypot(dx,dy);p.classList.toggle('dim',!on[i]);
@@ -288,7 +289,8 @@ function look(d,fly=true){
 function start(){
   if(map||!window.L)return;
   map=L.map('map',{zoomSnap:.25,scrollWheelZoom:false,minZoom:4,maxZoom:18}).setView([37.6,137.2],4.75);
-  L.tileLayer('https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png',{subdomains:'abcd',maxZoom:19,attribution:'&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> &copy; <a href="https://carto.com/attributions">CARTO</a>'}).addTo(map);
+  L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'}).addTo(map);
+  for(const [n,a,b,c] of [['Tokyo',35.68,139.76,'wide'],['Mt. Fuji',35.36,138.73,'wide'],['Osaka and Kyoto',34.2,135.65,'wide'],['Osaka',34.735,135.44,'mid'],['Kyoto',35.075,135.76,'mid'],['Nara',34.655,135.80,'mid'],['Arashiyama',35.05,135.62,'mid']])L.marker([a,b],{interactive:false,keyboard:false,icon:L.divIcon({className:'',iconSize:[0,0],html:`<span class="city k ${c}">${n}</span>`})}).addTo(map);
   L.marker([34.85,135.65],{interactive:false,keyboard:false,icon:L.divIcon({className:'',iconSize:[0,0],html:'<span class="here"></span>'})}).addTo(map);
   pins=PLACES.map((p,i)=>L.marker(p.at,{title:p.name,alt:(i+1)+', '+p.name,riseOnHover:true,icon:L.divIcon({className:'',iconSize:[0,0],html:`<div class="pin"><i></i><span class="num">${i+1}</span></div>`})}).addTo(map).bindPopup(`<span class="k">${i+1}. ${p.name}</span>${p.day}<a class="go" target="_blank" rel="noopener" href="${link(p)}">Open in Google Maps</a>`,{maxWidth:240,minWidth:190}));
   $('chips').innerHTML=['All days',...DAYS.map(d=>d.t)].map((t,i)=>`<button aria-pressed="${!i}">${t}</button>`).join('');
