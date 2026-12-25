@@ -86,6 +86,26 @@ main>*{grid-area:1/1}
 .num{width:30px;height:30px;flex:none;border-radius:50%;background:var(--red);color:#fff;font:700 15px/30px 'Zen Kaku Gothic New',system-ui,sans-serif;text-align:center;position:relative}
 button.num::after{content:'';position:absolute;inset:-7px}
 .day a{color:var(--ink);font-weight:700;text-decoration:underline;text-decoration-thickness:1.5px;text-underline-offset:4px;padding:9px 0}
+#tix{display:none;width:min(100%,400px);margin:44px auto 0;color:#fff;scroll-margin-top:16px}
+.out~#stage2 #tix{display:block}
+#tix h2{font-size:30px;margin-bottom:14px}
+.tk{color:var(--ink);margin:0 0 18px;filter:drop-shadow(0 3px 0 rgba(0,0,0,.22))}
+.tk>div{background:#fff}
+.tk .top{background:var(--red);color:#fff;border-radius:14px 14px 0 0;padding:10px 18px;display:flex;justify-content:space-between;align-items:center;gap:10px;font-weight:700}
+.tk .top .k{font-size:20px}
+.tk .mid{padding:16px 18px 18px;-webkit-mask:radial-gradient(circle 11px at 0 100%,#0000 98%,#000) 0 0/51% 100% no-repeat,radial-gradient(circle 11px at 100% 100%,#0000 98%,#000) 100% 0/51% 100% no-repeat;mask:radial-gradient(circle 11px at 0 100%,#0000 98%,#000) 0 0/51% 100% no-repeat,radial-gradient(circle 11px at 100% 100%,#0000 98%,#000) 100% 0/51% 100% no-repeat}
+.tk .date{font-size:21px;margin:0 0 12px}
+.leg{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:10px}
+.leg .code{font-size:42px;line-height:1;display:block}
+.leg .t{font-size:21px;font-weight:700;white-space:nowrap;display:block;margin-top:6px}
+.leg small{font-size:15px;display:block}
+.leg>:last-child{text-align:right}
+.leg .fly{text-align:center;font-size:14px;color:var(--ink)}
+.leg .fly svg{display:block;width:100%;height:30px}
+.tk .bot{margin-top:-1px;border-radius:0 0 14px 14px;padding:15px 18px 16px;position:relative;display:grid;grid-template-columns:1fr 1fr;gap:12px 16px;-webkit-mask:radial-gradient(circle 11px at 0 0,#0000 98%,#000) 0 0/51% 100% no-repeat,radial-gradient(circle 11px at 100% 0,#0000 98%,#000) 100% 0/51% 100% no-repeat;mask:radial-gradient(circle 11px at 0 0,#0000 98%,#000) 0 0/51% 100% no-repeat,radial-gradient(circle 11px at 100% 0,#0000 98%,#000) 100% 0/51% 100% no-repeat}
+.tk .bot::before{content:'';position:absolute;left:18px;right:18px;top:0;border-top:2px dashed #B9B2A6}
+.tk dt{font-size:14px;color:var(--red);font-weight:700}.tk dd{margin:0;font-size:17px;font-weight:700;line-height:1.3}
+.tk dl{margin:0;display:contents}
 #where{display:none;width:min(100%,680px);margin:44px auto 0;color:#fff;scroll-margin-top:16px}
 .out~#stage2{padding:0 16px 32px}.out~#stage2 #where{display:block}
 #where h2{font-size:30px}#where p{margin:6px 0 14px}
@@ -124,11 +144,26 @@ button.num::after{content:'';position:absolute;inset:-7px}
 <ol><li class="day" style="display:block"><header><span><b>Sat, March 13</b><span class="k">Hello, Osaka!</span></span><svg aria-hidden="true" width="50" height="40" viewBox="0 0 50 40" style="flex: none"><path d="M25 1V7M17 7H33" stroke="#26305C" stroke-width="3"/><rect x="14" y="8" width="22" height="25" rx="9" fill="#D8432F"/><path d="M14 15H36M13.500 20.500H36.500M14 26H36" stroke="#A92717" stroke-width="1.500"/><path d="M19 34H31M25 34V40" stroke="#26305C" stroke-width="3"/></svg></header><ul><li><i>•</i><span>Land in the evening</span></li><li><button class="num" data-i="0" aria-label="Show Dotonbori on the map">1</button><span><a target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&amp;query=Dotonbori%2C%20Osaka">Dotonbori</a> lights at night</span></li><li><i>•</i><span>First taste of takoyaki</span></li></ul></li><li class="day" style="display:block"><header><span><b>Sun, March 14</b><span class="k">Nara and Osaka</span></span><svg aria-hidden="true" width="50" height="40" viewBox="0 0 50 40" style="flex: none"><path d="M8 40L12 30H38L42 40Z" fill="#8B9499"/><rect x="14" y="22" width="22" height="8" fill="#FFFFFF" stroke="#26305C" stroke-width="1.500"/><rect x="18" y="12" width="14" height="7" fill="#FFFFFF" stroke="#26305C" stroke-width="1.500"/><path d="M8 23Q14 21 16 17H34Q36 21 42 23ZM12 12Q18 10 21 4H29Q32 10 38 12Z" fill="#2F7F79"/></svg></header><ul><li><button class="num" data-i="1" aria-label="Show Nara Park on the map">2</button><span>Feed the deer in <a target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&amp;query=Nara%20Park%2C%20Nara">Nara Park</a></span></li><li><button class="num" data-i="2" aria-label="Show Osaka Castle on the map">3</button><span><a target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&amp;query=Osaka%20Castle%2C%20Osaka">Osaka Castle</a></span></li><li><button class="num" data-i="0" aria-label="Show Dotonbori on the map">1</button><span><a target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&amp;query=Dotonbori%2C%20Osaka">Dotonbori</a></span></li></ul></li><li class="day" style="display:block"><header><span><b>Mon, March 15</b><span class="k">Bullet train day!</span></span><svg aria-hidden="true" width="50" height="40" viewBox="0 0 50 40" style="flex: none"><path d="M0 12H24Q38 13 49 27Q50 32 44 32H0Z" fill="#FFFFFF" stroke="#26305C" stroke-width="2"/><path d="M0 24H43L47 28H0Z" fill="#3B6FB5"/><path d="M27 16Q35 17 39 21H29Z" fill="#26305C"/><path d="M4 16H9V21H4ZM12 16H17V21H12ZM20 16H24V21H20Z" fill="#26305C"/><path d="M0 37H50" stroke="#26305C" stroke-width="2"/></svg></header><ul><li><i>•</i><span>Ride the shinkansen to Kyoto</span></li><li><button class="num" data-i="3" aria-label="Show Nishiki Market on the map">4</button><span><a target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&amp;query=Nishiki%20Market%2C%20Kyoto">Nishiki Market</a></span></li><li><button class="num" data-i="4" aria-label="Show Pontocho Alley on the map">5</button><span>Dinner in <a target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&amp;query=Pontocho%20Alley%2C%20Kyoto">Pontocho Alley</a></span></li></ul></li><li class="day" style="display:block"><header><span><b>Tue, March 16</b><span class="k">Old Kyoto</span></span><svg aria-hidden="true" width="50" height="40" viewBox="0 0 50 40" style="flex: none"><path d="M3 4Q25 10 47 4L45 10Q25 15 5 10Z" fill="#26305C"/><path d="M12 12H17V40H11ZM33 12H38L39 40H33ZM7 18H43V22H7Z" fill="#D8432F"/></svg></header><ul><li><button class="num" data-i="5" aria-label="Show Fushimi Inari on the map">6</button><span><a target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&amp;query=Fushimi%20Inari%20Taisha%2C%20Kyoto">Fushimi Inari</a> in the morning</span></li><li><button class="num" data-i="6" aria-label="Show Kiyomizu-dera Temple on the map">7</button><span><a target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&amp;query=Kiyomizu-dera%2C%20Kyoto">Kiyomizu-dera Temple</a></span></li><li><button class="num" data-i="7" aria-label="Show Yasaka Pagoda on the map">8</button><span><a target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&amp;query=Yasaka%20Pagoda%2C%20Kyoto">Yasaka Pagoda</a></span></li><li><button class="num" data-i="8" aria-label="Show Gion on the map">9</button><span><a target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&amp;query=Gion%2C%20Kyoto">Gion</a></span></li></ul></li><li class="day" style="display:block"><header><span><b>Wed, March 17</b><span class="k">River and bamboo</span></span><svg aria-hidden="true" width="50" height="40" viewBox="0 0 50 40" style="flex: none"><path d="M12 0H18V40H12ZM30 0H36V40H30Z" fill="#5E9A55"/><path d="M11 12H19M11 27H19M29 7H37M29 21H37M29 34H37" stroke="#1F4230" stroke-width="2"/><path d="M18 12Q24 4 30 8Q26 15 18 12ZM36 21Q42 13 49 18Q44 25 36 21ZM12 27Q6 19 0 24Q5 31 12 27Z" fill="#3F7A47"/></svg></header><ul><li><button class="num" data-i="9" aria-label="Show Arashiyama river on the map">10</button><span><a target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&amp;query=Togetsukyo%20Bridge%2C%20Arashiyama%2C%20Kyoto">Arashiyama river</a></span></li><li><button class="num" data-i="10" aria-label="Show Bamboo grove on the map">11</button><span><a target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&amp;query=Arashiyama%20Bamboo%20Grove%2C%20Kyoto">Bamboo grove</a> walk</span></li><li><button class="num" data-i="11" aria-label="Show Uji on the map">12</button><span>Matcha in <a target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&amp;query=Byodo-in%20Omotesando%2C%20Uji%2C%20Kyoto">Uji</a></span></li></ul></li><li class="day" style="display:block"><header><span><b>Thu, March 18</b><span class="k">One last day</span></span><svg aria-hidden="true" width="50" height="40" viewBox="0 0 50 40" style="flex: none"><rect x="10" y="14" width="30" height="25" rx="2" fill="#D8432F"/><rect x="7" y="10" width="36" height="8" rx="2" fill="#26305C"/><path d="M25 10V39" stroke="#FBD98A" stroke-width="4"/><path d="M25 10Q12 8 15 2Q22 0 25 10Q28 0 35 2Q38 8 25 10Z" fill="none" stroke="#C98A1B" stroke-width="2.500"/></svg></header><ul><li><i>•</i><span>Souvenir shopping in Kyoto</span></li><li><i>•</i><span>Fly home in the evening</span></li></ul></li></ol>
 </div>
 </div>
-<div class="acts"><button id="turn">See the plan</button><button id="tomap">Map</button><button id="again">Replay</button></div>
+<div class="acts"><button id="turn">See the plan</button><button id="totix">Tickets</button><button id="tomap">Map</button><button id="again">Replay</button></div>
 <p class="tip">Brush the leaves to make them fly</p>
 </section>
 </main>
 <div id="stage2">
+<section id="tix" aria-labelledby="tt">
+<h2 id="tt">Your tickets</h2>
+<article class="tk">
+<div class="top"><span class="k">Going to Japan</span><span>Cebu Pacific</span></div>
+<div class="mid"><p class="date k">Saturday, March 13, 2027</p>
+<div class="leg"><div><span class="code k">MNL</span><span class="t">1:30 PM</span><small>Manila</small></div><div class="fly"><svg viewBox="0 0 100 30" preserveAspectRatio="xMidYMid meet" aria-hidden="true"><path d="M2 15H32M68 15H98" stroke="currentColor" stroke-width="2" stroke-dasharray="4 4"/><path d="M38 13L46 13.500L42 4H46L54 13.800L61 14Q65 15 61 16L54 16.200L46 26H42L46 16.500L38 17L35 21H33L34.500 15L33 9H35Z" fill="var(--red)"/></svg>3h 50m</div><div><span class="code k">KIX</span><span class="t">6:20 PM</span><small>Osaka</small></div></div></div>
+<div class="bot"><dl><div><dt>Passenger</dt><dd>Dad</dd></div><div><dt>Flight</dt><dd>5J 828</dd></div><div><dt>Leaves from</dt><dd>NAIA Terminal 3</dd></div><div><dt>Arrives at</dt><dd>Kansai Terminal 1</dd></div></dl></div>
+</article>
+<article class="tk">
+<div class="top"><span class="k">Coming home</span><span>Cebu Pacific</span></div>
+<div class="mid"><p class="date k">Thursday, March 18, 2027</p>
+<div class="leg"><div><span class="code k">KIX</span><span class="t">7:35 PM</span><small>Osaka</small></div><div class="fly"><svg viewBox="0 0 100 30" preserveAspectRatio="xMidYMid meet" aria-hidden="true"><path d="M2 15H32M68 15H98" stroke="currentColor" stroke-width="2" stroke-dasharray="4 4"/><path d="M38 13L46 13.500L42 4H46L54 13.800L61 14Q65 15 61 16L54 16.200L46 26H42L46 16.500L38 17L35 21H33L34.500 15L33 9H35Z" fill="var(--red)"/></svg>4h 45m</div><div><span class="code k">MNL</span><span class="t">11:20 PM</span><small>Manila</small></div></div></div>
+<div class="bot"><dl><div><dt>Passenger</dt><dd>Dad</dd></div><div><dt>Flight</dt><dd>5J 827</dd></div><div><dt>Leaves from</dt><dd>Kansai Terminal 1</dd></div><div><dt>Arrives at</dt><dd>NAIA Terminal 3</dd></div></dl></div>
+</article>
+</section>
 <section id="where" aria-labelledby="mt">
 <h2 id="mt">Where you’re going</h2>
 <p>The numbers match your plan. Drag to move around, pinch to zoom, and tap a number.</p>
@@ -231,7 +266,7 @@ function push(x,y,vx,vy,reach,force){
 }
 function step(now){
   const dt=Math.min(3,(now-last)/16.7);last=now;cx.clearRect(0,0,W,H);
-  const show=S.contains('flip')?air*.4:1e9; // fewer over the plan, so it stays readable
+  const show=scrollY>H*.6?air*.2:S.contains('flip')?air*.4:1e9; // fewer over the plan, so it stays readable
   const box=$('wrap').getBoundingClientRect();let fly=0;
   let extra=bits.filter(b=>!b.on).length-air;
   bits=bits.filter(b=>b.on||b.y<H+20||extra--<=0);
@@ -311,6 +346,7 @@ function find(i){
   day=-1;[...$('chips').children].forEach((b,k)=>b.setAttribute('aria-pressed',!k));map.setView(PLACES[i].at,14.5,{animate:false});spread();pins[i].openPopup();
 }
 document.querySelectorAll('button.num').forEach(b=>b.onclick=e=>{e.stopPropagation();find(+b.dataset.i)});
+$('totix').onclick=()=>$('tix').scrollIntoView({behavior:soft});
 $('tomap').onclick=()=>{start();$('where').scrollIntoView({behavior:soft})};
 $('up').onclick=()=>{turn(true);scrollTo({top:0,behavior:soft})};
 }
