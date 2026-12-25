@@ -124,7 +124,7 @@ button.num::after{content:'';position:absolute;inset:-7px}
 .leaflet-container a.leaflet-popup-close-button{width:36px;height:36px;font-size:24px;line-height:34px}
 .leaflet-touch .leaflet-bar a{width:44px;height:44px;line-height:44px}
 .up{display:block;margin:18px auto 8px;min-height:48px;padding:0 24px;border-radius:24px;background:#fff;color:var(--ink);font-weight:700}
-#sky{transition:opacity .5s}body.maplook #sky{opacity:0}
+#sky{transition:opacity .5s}#stage2{position:relative;z-index:10}
 .acts{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin-top:20px;color:#fff}
 .acts button{min-height:48px;padding:0 22px;border-radius:24px;border:2px solid #fff;font-weight:700}
 .acts #turn{background:#fff;color:var(--ink)}
@@ -173,7 +173,7 @@ button.num::after{content:'';position:absolute;inset:-7px}
 </section>
 </div>
 <style>
-#sound{position:fixed;top:12px;right:12px;z-index:10;width:48px;height:48px;border-radius:50%;background:#fff;color:var(--ink);display:none;place-items:center;box-shadow:0 2px 0 rgba(0,0,0,.25)}
+#sound{position:fixed;top:12px;right:12px;z-index:11;width:48px;height:48px;border-radius:50%;background:#fff;color:var(--ink);display:none;place-items:center;box-shadow:0 2px 0 rgba(0,0,0,.25)}
 #sound.on{display:grid}
 #sound[aria-pressed=true] .w,#sound[aria-pressed=false] .x{display:none}
 </style>
@@ -266,7 +266,7 @@ function push(x,y,vx,vy,reach,force){
 }
 function step(now){
   const dt=Math.min(3,(now-last)/16.7);last=now;cx.clearRect(0,0,W,H);
-  const show=scrollY>H*.6?air*.2:S.contains('flip')?air*.4:1e9; // fewer over the plan, so it stays readable
+  const show=S.contains('flip')?air*.4:1e9; // fewer over the plan, so it stays readable
   const box=$('wrap').getBoundingClientRect();let fly=0;
   let extra=bits.filter(b=>!b.on).length-air;
   bits=bits.filter(b=>b.on||b.y<H+20||extra--<=0);
@@ -339,7 +339,7 @@ function start(){
   $('chips').innerHTML=['All days',...DAYS.map(d=>d.t)].map((t,i)=>`<button aria-pressed="${!i}">${t}</button>`).join('');
   [...$('chips').children].forEach((b,i)=>b.onclick=()=>look(i-1));
   map.on('zoomend',spread);spread();
-  new IntersectionObserver(e=>{const v=e[0].isIntersecting;document.body.classList.toggle('maplook',v);if(v&&!flown){flown=true;map.invalidateSize();setTimeout(()=>flown===true&&look(-1),calm?0:900)}},{threshold:.35}).observe($('map'));
+  new IntersectionObserver(e=>{const v=e[0].isIntersecting;if(v&&!flown){flown=true;map.invalidateSize();setTimeout(()=>flown===true&&look(-1),calm?0:900)}},{threshold:.35}).observe($('map'));
 }
 function find(i){
   start();if(!map)return;flown=1;$('where').scrollIntoView({behavior:soft});map.invalidateSize();
